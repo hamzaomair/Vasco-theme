@@ -11,28 +11,28 @@
             "type": "link",
             "settings": {
               "title": "Household",
-              "link": "shopify://collections/all"
+              "link": "shopify://pages/household"
             }
           },
           "personal": {
             "type": "link",
             "settings": {
               "title": "Personal Care",
-              "link": "shopify://collections/all"
+              "link": "shopify://pages/personal-care"
             }
           },
           "new": {
             "type": "link",
             "settings": {
               "title": "New Arrivals",
-              "link": "shopify://collections/all"
+              "link": "shopify://pages/new-arrivals"
             }
           },
           "best": {
             "type": "link",
             "settings": {
               "title": "Best Sellers",
-              "link": "shopify://collections/all"
+              "link": "shopify://pages/best-sellers"
             }
           }
         },

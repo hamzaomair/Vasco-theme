@@ -6,7 +6,7 @@
         "logo_text": "Vasco",
         "subtitle": "Elevating the everyday with thoughtfully designed household and personal goods.",
         "button_text": "Explore Collections",
-        "button_link": "shopify://collections/all"
+        "button_link": "shopify://pages/new-arrivals"
       }
     },
     "collections": {
@@ -20,7 +20,7 @@
           "settings": {
             "title": "Household",
             "description": "Elevate your living space with our premium selection.",
-            "collection_link": "shopify://collections/all"
+            "collection_link": "shopify://pages/household"
           }
         },
         "personal": {
@@ -28,7 +28,7 @@
           "settings": {
             "title": "Personal Care",
             "description": "Nourish your body with our curated personal items.",
-            "collection_link": "shopify://collections/all"
+            "collection_link": "shopify://pages/personal-care"
           }
         }
       },
@@ -41,7 +41,7 @@
       "type": "vasco-trending",
       "settings": {
         "heading": "Trending Now",
-        "view_all_link": "shopify://collections/all"
+        "view_all_link": "shopify://pages/best-sellers"
       }
     },
     "value-props": {

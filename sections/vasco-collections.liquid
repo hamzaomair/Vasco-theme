@@ -1,0 +1,83 @@
+<section id="collections-{{ section.id }}" class="collections-section full-width">
+    <h2 class="section-title">{{ section.settings.heading }}</h2>
+    <div class="collection-grid">
+        {% for block in section.blocks %}
+        <a href="{{ block.settings.collection_link }}" class="collection-card {{ block.settings.custom_class }} reveal" {{ block.shopify_attributes }}>
+            <div class="card-bg" style="background-image: url('{{ block.settings.background_image | img_url: '1000x' }}');"></div>
+            <div class="card-content glass-card">
+                <h3 class="gothic-title">{{ block.settings.title }}</h3>
+                <p>{{ block.settings.description }}</p>
+                <span class="btn-link">SHOP {{ block.settings.title | upcase }} <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+.gothic-title {
+    font-family: var(--font-heading) !important;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Vasco Collections Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Category"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A curated selection."
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "url",
+          "id": "collection_link",
+          "label": "Collection Link"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom CSS Class"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vasco Collections Grid",
+      "category": "Vasco Custom"
+    }
+  ]
+}
+{% endschema %}

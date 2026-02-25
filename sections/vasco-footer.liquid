@@ -1,0 +1,134 @@
+<footer id="footer-{{ section.id }}" class="full-width">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h2 class="footer-logo">{{ section.settings.brand_name }}</h2>
+            <p>{{ section.settings.brand_description }}</p>
+            <div class="social-links">
+                {% if section.settings.social_instagram != blank %}
+                <a href="{{ section.settings.social_instagram }}"><i class="fab fa-instagram"></i></a>
+                {% endif %}
+                {% if section.settings.social_pinterest != blank %}
+                <a href="{{ section.settings.social_pinterest }}"><i class="fab fa-pinterest"></i></a>
+                {% endif %}
+                {% if section.settings.social_twitter != blank %}
+                <a href="{{ section.settings.social_twitter }}"><i class="fab fa-twitter"></i></a>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% for block in section.blocks %}
+            {% if block.type == 'link_list' %}
+            <div class="footer-links" {{ block.shopify_attributes }}>
+                <h4>{{ block.settings.title }}</h4>
+                <ul>
+                    {% for link in linklists[block.settings.menu].links %}
+                        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    {% else %}
+                        <li><a href="#">Household</a></li>
+                        <li><a href="#">Personal Care</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        {% endfor %}
+
+        <!-- Fallback if there's only 1 link list block to maintain the 4-column layout in empty state -->
+        {% if section.blocks.size < 2 %}
+        <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Shipping & Returns</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="footer-newsletter">
+            <h4>{{ section.settings.newsletter_title }}</h4>
+            <p>{{ section.settings.newsletter_description }}</p>
+            <form class="newsletter-form" action="/contact#contact_form" method="post">
+                <input type="hidden" name="form_type" value="customer">
+                <input type="email" name="contact[email]" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; {{ 'now' | date: "%Y" }} {{ section.settings.brand_name }}. All rights reserved.</p>
+    </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Vasco Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "Vasco"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand Description",
+      "default": "Elevating the everyday with thoughtfully designed household and personal goods."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Title",
+      "default": "Stay in the loop"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_description",
+      "label": "Newsletter Description",
+      "default": "Sign up for updates, new arrivals, and special offers."
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_pinterest",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter",
+      "label": "Twitter URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Link List",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vasco Footer",
+      "category": "Vasco Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+{
+    "sections": {
+        "main": {
+            "type": "vasco-static-grid",
+            "settings": {
+                "title": "New Arrivals",
+                "description": "Discover our latest premium additions to the Vasco collection."
+            },
+            "blocks": {
+                "item1": {
+                    "type": "card",
+                    "settings": {
+                        "title": "Signature Perfume",
+                        "category": "Fragrance",
+                        "price": "$90.00",
+                        "badge": "New"
+                    }
+                },
+                "item2": {
+                    "type": "card",
+                    "settings": {
+                        "title": "Woven Towel Set",
+                        "category": "Bath",
+                        "price": "$55.00",
+                        "badge": "New"
+                    }
+                }
+            },
+            "block_order": [
+                "item1",
+                "item2"
+            ]
+        }
+    },
+    "order": [
+        "main"
+    ]
+}

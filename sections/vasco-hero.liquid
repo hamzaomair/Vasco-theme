@@ -1,0 +1,56 @@
+<section class="hero full-width" id="hero-{{ section.id }}">
+    <div class="hero-content">
+        <div class="logo-wrapper">
+            <h1 class="hero-logo">{{ section.settings.logo_text }}</h1>
+            <div class="sparkle-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 0L13.8 8.2L22 10L13.8 11.8L12 20L10.2 11.8L2 10L10.2 8.2L12 0Z" fill="currentColor"/>
+                </svg>
+            </div>
+        </div>
+        <p class="hero-subtitle">{{ section.settings.subtitle }}</p>
+        <a href="{{ section.settings.button_link }}" class="btn-primary">{{ section.settings.button_text }}</a>
+    </div>
+    <div class="scroll-indicator">
+        <span class="mouse">
+            <span class="wheel"></span>
+        </span>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vasco Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "Vasco"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Curated essentials for your home and personal spaces."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Explore Collections"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vasco Hero",
+      "category": "Vasco Custom"
+    }
+  ]
+}
+{% endschema %}

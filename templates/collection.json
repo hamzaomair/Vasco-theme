@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "vasco-main-collection",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

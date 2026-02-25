@@ -1,0 +1,208 @@
+<section class="product-page-section full-width">
+  <div class="product-container" style="max-width:1400px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+    
+    <!-- Image Gallery (Left Column) -->
+    <div class="product-gallery">
+      {% for block in section.blocks %}
+        {% if block.type == 'gallery' %}
+          <div class="gallery-wrapper" {{ block.shopify_attributes }}>
+            {% if product.selected_or_first_available_variant.featured_image %}
+              {% assign featured_image = product.selected_or_first_available_variant.featured_image %}
+            {% else %}
+              {% assign featured_image = product.featured_image %}
+            {% endif %}
+
+            <div class="main-image-wrapper">
+               <img src="{{ featured_image | img_url: '1000x' }}" alt="{{ featured_image.alt | escape }}" id="ProductMainImage" class="main-product-image">
+            </div>
+
+            {% if product.images.size > 1 %}
+              <div class="thumbnail-list">
+                {% for image in product.images %}
+                  <button class="thumbnail-btn" data-image-id="{{ image.id }}">
+                    <img src="{{ image.src | img_url: '150x150', crop: 'center' }}" alt="{{ image.alt | escape }}">
+                  </button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Product Info (Right Column) -->
+    <div class="product-details">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when '@app' %}
+            {% render block %}
+            
+          {% when 'vendor' %}
+            <span class="product-vendor uppercase" {{ block.shopify_attributes }}>{{ product.vendor }}</span>
+            
+          {% when 'title' %}
+             <h1 class="product-title" {{ block.shopify_attributes }}>{{ product.title }}</h1>
+             
+          {% when 'price' %}
+             <div class="product-price-wrapper" {{ block.shopify_attributes }}>
+                <span class="price">{{ product.selected_or_first_available_variant.price | money }}</span>
+                {% if product.compare_at_price > product.price %}
+                  <span class="compare-price">{{ product.compare_at_price | money }}</span>
+                {% endif %}
+             </div>
+             
+          {% when 'description' %}
+             <div class="product-description" {{ block.shopify_attributes }}>
+                {{ product.description }}
+             </div>
+             
+          {% when 'buy_buttons' %}
+             <div class="product-form-container" {{ block.shopify_attributes }}>
+               {% form 'product', product, class: 'product-form' %}
+                 <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+       
+                 {% unless product.has_only_default_variant %}
+                    <div class="product-options">
+                      {% for option in product.options_with_values %}
+                        <div class="selector-wrapper">
+                           <label for="Option-{{ option.position }}">{{ option.name }}</label>
+                           <select id="Option-{{ option.position }}" name="options[{{ option.name | escape }}]">
+                             {% for value in option.values %}
+                               <option value="{{ value | escape }}" {% if option.selected_value == value %}selected="selected"{% endif %}>
+                                 {{ value }}
+                               </option>
+                             {% endfor %}
+                           </select>
+                        </div>
+                      {% endfor %}
+                    </div>
+                 {% endunless %}
+       
+                 <div class="add-to-cart-wrapper">
+                    <div class="quantity-selector">
+                       <button type="button" class="qty-btn minus">-</button>
+                       <input type="number" name="quantity" value="1" min="1" class="qty-input">
+                       <button type="button" class="qty-btn plus">+</button>
+                    </div>
+                    <button type="submit" name="add" class="btn-primary full-width" {% unless product.available %}disabled="disabled"{% endunless %}>
+                       <span>
+                         {% if product.available %}
+                           Add to Cart
+                         {% else %}
+                           Sold Out
+                         {% endif %}
+                       </span>
+                    </button>
+                 </div>
+                 
+                 {% if block.settings.show_dynamic_checkout %}
+                   {{ form | payment_button }}
+                 {% endif %}
+               {% endform %}
+             </div>
+             
+          {% when 'perks' %}
+             <div class="product-perks" {{ block.shopify_attributes }}>
+                <ul>
+                  <li><i class="fas fa-shipping-fast"></i> {{ block.settings.perk_1 }}</li>
+                  <li><i class="fas fa-undo"></i> {{ block.settings.perk_2 }}</li>
+                </ul>
+             </div>
+             
+        {% endcase %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const thumbnails = document.querySelectorAll('.thumbnail-btn img');
+  const mainImage = document.getElementById('ProductMainImage');
+  
+  thumbnails.forEach(thumb => {
+    thumb.addEventListener('click', function() {
+      const newSrc = this.src.replace('_150x150_crop_center', '_1000x');
+      mainImage.src = newSrc;
+    });
+  });
+
+  const qtyInput = document.querySelector('.qty-input');
+  const btnMinus = document.querySelector('.qty-btn.minus');
+  const btnPlus = document.querySelector('.qty-btn.plus');
+
+  if(btnMinus && btnPlus && qtyInput) {
+      btnMinus.addEventListener('click', () => {
+          let val = parseInt(qtyInput.value);
+          if (val > 1) qtyInput.value = val - 1;
+      });
+      btnPlus.addEventListener('click', () => {
+          let val = parseInt(qtyInput.value);
+          qtyInput.value = val + 1;
+      });
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Vasco Product Information",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "gallery",
+      "name": "Image Gallery"
+    },
+    {
+      "type": "vendor",
+      "name": "Vendor"
+    },
+    {
+      "type": "title",
+      "name": "Title"
+    },
+    {
+      "type": "price",
+      "name": "Price"
+    },
+    {
+      "type": "description",
+      "name": "Description"
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show dynamic checkout buttons",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "perks",
+      "name": "Perks List",
+      "settings": [
+        {
+          "type": "text",
+          "id": "perk_1",
+          "label": "Perk 1 text",
+          "default": "Free shipping over $100"
+        },
+        {
+          "type": "text",
+          "id": "perk_2",
+          "label": "Perk 2 text",
+          "default": "30-day hassle-free returns"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

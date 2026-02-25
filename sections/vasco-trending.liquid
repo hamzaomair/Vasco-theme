@@ -1,0 +1,86 @@
+<section id="shop-{{ section.id }}" class="products-section full-width">
+    <div class="section-header reveal" style="align-items: center;">
+        <h2 class="section-title" style="margin-bottom: 0;">{{ section.settings.heading }}</h2>
+        <a href="{{ section.settings.view_all_link }}" class="view-all">View All Products</a>
+    </div>
+    
+    <div class="product-slider reveal">
+        {%- assign collection = collections[section.settings.collection] -%}
+        
+        {% for product in collection.products limit: section.settings.product_limit %}
+        <div class="product-card">
+            <div class="product-image">
+                <a href="{{ product.url }}">
+                    <img src="{{ product.featured_image | img_url: '500x' }}" alt="{{ product.title | escape }}">
+                </a>
+                <form method="post" action="/cart/add">
+                    <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+                    <button type="submit" class="add-to-cart-btn"><i class="fas fa-plus"></i></button>
+                </form>
+                {% if product.tags contains 'new' %}
+                    <span class="badge new-badge">New</span>
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <span class="product-category">{{ product.type }}</span>
+                <h4 class="product-name"><a href="{{ product.url }}">{{ product.title }}</a></h4>
+                <p class="product-price">{{ product.price | money }}</p>
+            </div>
+        </div>
+        {% else %}
+           <!-- Placeholder static products if no collection is selected -->
+           {% for i in (1..4) %}
+           <div class="product-card">
+                <div class="product-image">
+                    {{ 'product-' | append: i | placeholder_svg_tag }}
+                    <button class="add-to-cart-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Vasco</span>
+                    <h4 class="product-name">Example Product</h4>
+                    <p class="product-price">$50.00</p>
+                </div>
+            </div>
+           {% endfor %}
+        {% endfor %}
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vasco Trending Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trending Now"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "label": "Product limit",
+      "default": 4
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vasco Trending Products",
+      "category": "Vasco Custom"
+    }
+  ]
+}
+{% endschema %}

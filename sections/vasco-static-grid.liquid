@@ -1,0 +1,104 @@
+<section class="main-collection-section full-width" id="static-grid-{{ section.id }}">
+  <div class="collection-header text-center p-y-xl">
+    <h1 class="section-title">{{ section.settings.title }}</h1>
+    {% if section.settings.description != blank %}
+      <p class="collection-description">{{ section.settings.description }}</p>
+    {% endif %}
+  </div>
+
+  <div class="products-section">
+    <div class="product-slider" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        {% for block in section.blocks %}
+          <div class="product-card reveal" {{ block.shopify_attributes }}>
+            <div class="product-image" style="background-color: #f3f3f3;">
+                <a href="{{ block.settings.card_link | default: '#' }}">
+                  {% if block.settings.image %}
+                    <img src="{{ block.settings.image | img_url: '600x' }}" alt="{{ block.settings.title | escape }}">
+                  {% else %}
+                    {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
+                    {{ 'product-' | append: current | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                </a>
+                <button type="button" class="add-to-cart-btn"><i class="fas fa-plus"></i></button>
+                {% if block.settings.badge != blank %}
+                    <span class="badge new-badge">{{ block.settings.badge }}</span>
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <span class="product-category">{{ block.settings.category }}</span>
+                <h4 class="product-name"><a href="{{ block.settings.card_link | default: '#' }}">{{ block.settings.title }}</a></h4>
+                <p class="product-price">{{ block.settings.price }}</p>
+            </div>
+          </div>
+        {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Editable Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Page Title",
+      "default": "Curated Essentials"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Explore our hand-picked selection of premium items."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category Label",
+          "default": "Vasco Essentials"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product Title",
+          "default": "Premium Item"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price String",
+          "default": "$45.00"
+        },
+        {
+          "type": "url",
+          "id": "card_link",
+          "label": "Card Link"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Tag/Badge Text",
+          "info": "Leave blank for no badge. Example: 'New'"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Editable Grid",
+      "category": "Vasco Custom"
+    }
+  ]
+}
+{% endschema %}

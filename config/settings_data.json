@@ -1,0 +1,77 @@
+{
+  "current": {
+    "sections": {
+      "vasco-header": {
+        "type": "vasco-header",
+        "settings": {
+          "logo_text": "Vasco"
+        },
+        "blocks": {
+          "household": {
+            "type": "link",
+            "settings": {
+              "title": "Household",
+              "link": "shopify://collections/all"
+            }
+          },
+          "personal": {
+            "type": "link",
+            "settings": {
+              "title": "Personal Care",
+              "link": "shopify://collections/all"
+            }
+          },
+          "new": {
+            "type": "link",
+            "settings": {
+              "title": "New Arrivals",
+              "link": "shopify://collections/all"
+            }
+          },
+          "best": {
+            "type": "link",
+            "settings": {
+              "title": "Best Sellers",
+              "link": "shopify://collections/all"
+            }
+          }
+        },
+        "block_order": [
+          "household",
+          "personal",
+          "new",
+          "best"
+        ]
+      },
+      "vasco-footer": {
+        "type": "vasco-footer",
+        "settings": {
+          "brand_name": "Vasco",
+          "brand_description": "Elevating the everyday with thoughtfully designed household and personal goods.",
+          "newsletter_title": "Stay in the loop",
+          "newsletter_description": "Sign up for updates, new arrivals, and special offers."
+        },
+        "blocks": {
+          "shop": {
+            "type": "link_list",
+            "settings": {
+              "title": "Shop",
+              "menu": "main-menu"
+            }
+          },
+          "support": {
+            "type": "link_list",
+            "settings": {
+              "title": "Support",
+              "menu": "footer"
+            }
+          }
+        },
+        "block_order": [
+          "shop",
+          "support"
+        ]
+      }
+    }
+  }
+}

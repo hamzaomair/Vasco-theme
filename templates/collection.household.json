@@ -1,0 +1,37 @@
+{
+    "sections": {
+        "main": {
+            "type": "vasco-static-grid",
+            "settings": {
+                "title": "Household Collection",
+                "description": "Elevate your living space with our premium selection of household goods."
+            },
+            "blocks": {
+                "item1": {
+                    "type": "card",
+                    "settings": {
+                        "title": "Ceramic Vase",
+                        "category": "Decor",
+                        "price": "$65.00"
+                    }
+                },
+                "item2": {
+                    "type": "card",
+                    "settings": {
+                        "title": "Minimalist Clock",
+                        "category": "Utility",
+                        "price": "$80.00",
+                        "badge": "New"
+                    }
+                }
+            },
+            "block_order": [
+                "item1",
+                "item2"
+            ]
+        }
+    },
+    "order": [
+        "main"
+    ]
+}

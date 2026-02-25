@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "hero": {
+      "type": "vasco-hero",
+      "settings": {
+        "logo_text": "Vasco",
+        "subtitle": "Elevating the everyday with thoughtfully designed household and personal goods.",
+        "button_text": "Explore Collections",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "collections": {
+      "type": "vasco-collections",
+      "settings": {
+        "heading": "Shop by Category"
+      },
+      "blocks": {
+        "household": {
+          "type": "collection",
+          "settings": {
+            "title": "Household",
+            "description": "Elevate your living space with our premium selection.",
+            "collection_link": "shopify://collections/all"
+          }
+        },
+        "personal": {
+          "type": "collection",
+          "settings": {
+            "title": "Personal Care",
+            "description": "Nourish your body with our curated personal items.",
+            "collection_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "household",
+        "personal"
+      ]
+    },
+    "trending": {
+      "type": "vasco-trending",
+      "settings": {
+        "heading": "Trending Now",
+        "view_all_link": "shopify://collections/all"
+      }
+    },
+    "value-props": {
+      "type": "vasco-value-props",
+      "settings": {},
+      "blocks": {
+        "shipping": {
+          "type": "prop",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "description": "On all orders over $100"
+          }
+        },
+        "returns": {
+          "type": "prop",
+          "settings": {
+            "icon": "return",
+            "title": "Easy Returns",
+            "description": "30-day return policy"
+          }
+        },
+        "secure": {
+          "type": "prop",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure Checkout",
+            "description": "100% protected payments"
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "returns",
+        "secure"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "collections",
+    "trending",
+    "value-props"
+  ]
+}

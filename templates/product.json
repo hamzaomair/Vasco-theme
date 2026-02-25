@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "main": {
+      "type": "vasco-main-product",
+      "settings": {},
+      "blocks": {
+        "gallery": {
+          "type": "gallery"
+        },
+        "vendor": {
+          "type": "vendor"
+        },
+        "title": {
+          "type": "title"
+        },
+        "price": {
+          "type": "price"
+        },
+        "description": {
+          "type": "description"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "perks": {
+          "type": "perks",
+          "settings": {
+            "perk_1": "Free shipping over $100",
+            "perk_2": "30-day hassle-free returns"
+          }
+        }
+      },
+      "block_order": [
+        "gallery",
+        "vendor",
+        "title",
+        "price",
+        "description",
+        "buy_buttons",
+        "perks"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+    "sections": {
+        "main": {
+            "type": "vasco-static-grid",
+            "settings": {
+                "title": "Personal Care",
+                "description": "Nourish your body and mind with our curated selection of essentials."
+            },
+            "blocks": {
+                "item1": {
+                    "type": "card",
+                    "settings": {
+                        "title": "Organic Serum",
+                        "category": "Skincare",
+                        "price": "$40.00"
+                    }
+                },
+                "item2": {
+                    "type": "card",
+                    "settings": {
+                        "title": "Exfoliating Stone",
+                        "category": "Bath",
+                        "price": "$25.00"
+                    }
+                }
+            },
+            "block_order": [
+                "item1",
+                "item2"
+            ]
+        }
+    },
+    "order": [
+        "main"
+    ]
+}

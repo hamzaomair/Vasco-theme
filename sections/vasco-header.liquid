@@ -1,0 +1,59 @@
+<nav id="navbar-{{ section.id }}" class="navbar glass full-width">
+    <div class="nav-container">
+        <a href="/" class="brand-logo">{{ section.settings.logo_text }}</a>
+        <ul class="nav-links">
+            {% for block in section.blocks %}
+                <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{{ block.settings.title }}</a></li>
+            {% endfor %}
+        </ul>
+        <div class="nav-icons">
+            <button aria-label="Search"><i class="fas fa-search"></i></button>
+            <button aria-label="Account"><i class="far fa-user"></i></button>
+            <a href="/cart" aria-label="Cart"><i class="fas fa-shopping-bag"></i></a>
+        </div>
+    </div>
+</nav>
+
+<style>
+/* Add a spacer so the fixed navbar doesn't cover top content if needed, though our hero handles it */
+</style>
+
+{% schema %}
+{
+  "name": "Vasco Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "Vasco"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Navigation Link",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Link Title",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vasco Header",
+      "category": "Vasco Custom"
+    }
+  ]
+}
+{% endschema %}

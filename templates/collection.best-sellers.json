@@ -1,0 +1,38 @@
+{
+    "sections": {
+        "main": {
+            "type": "vasco-static-grid",
+            "settings": {
+                "title": "Best Sellers",
+                "description": "Shop the most loved items by the Vasco community."
+            },
+            "blocks": {
+                "item1": {
+                    "type": "card",
+                    "settings": {
+                        "title": "Linen Throw",
+                        "category": "Living",
+                        "price": "$120.00",
+                        "badge": "Best Seller"
+                    }
+                },
+                "item2": {
+                    "type": "card",
+                    "settings": {
+                        "title": "Matte Soap Dispenser",
+                        "category": "Bath",
+                        "price": "$35.00",
+                        "badge": "Best Seller"
+                    }
+                }
+            },
+            "block_order": [
+                "item1",
+                "item2"
+            ]
+        }
+    },
+    "order": [
+        "main"
+    ]
+}

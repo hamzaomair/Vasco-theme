@@ -1,0 +1,1 @@
+/Users/hamzakhans/Vasco/vasco-theme/AGENTS.md
